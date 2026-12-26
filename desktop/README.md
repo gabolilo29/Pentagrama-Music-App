@@ -10,19 +10,36 @@ Este módulo independiente en `desktop/` contiene la versión **nativa de escrit
 - **Importación MusicXML:** abre archivos `.musicxml` o `.xml` desde tu computadora para transponerlos al saxofón alto y escucharlos.
 - **Persistencia local automática:** tus partituras se guardan en `~/.pentasax/scores/` en formato MusicXML estándar.
 
-## Requisitos
+## Opción fácil (sin usar consola): descargar instaladores listos desde GitHub
+
+Este repositorio incluye el flujo automático `.github/workflows/build-desktop.yml` que construye en la nube los instaladores listos para **hacer doble clic**:
+
+- **Linux (Ubuntu, Linux Mint, Debian, Pop!_OS, Zorin):** archivo **`.deb`** (se abre con el Centro de Software / GDebi y aparece en el menú de aplicaciones bajo *Sonido y video*).
+- **Linux (Fedora, openSUSE):** archivo **`.rpm`**.
+- **Windows:** archivos **`.msi`** y **`.exe`**.
+- **macOS:** archivo **`.dmg`**.
+
+### Pasos (sin instalar nada ni abrir la terminal)
+1. Sube este proyecto a **GitHub** (desde el botón de GitHub en AI Studio).
+2. En tu repositorio de GitHub, abre la pestaña **Actions**.
+3. Selecciona **Build Penta Sax Desktop Installers** y haz clic en **Run workflow** (o se ejecutará automáticamente cuando haya cambios en `desktop/`).
+4. Cuando termine, entra a la ejecución y descarga el instalador de tu sistema en la sección **Artifacts**.
+5. Descomprime el archivo descargado y haz **doble clic** en el `.deb` (o `.rpm` / `.exe` / `.msi` / `.dmg`) para instalar **Penta Sax**.
+
+## Opción local (avanzada): compilar en tu propia computadora
+
+### Requisitos
 - **JDK 17 o superior** instalado (por ejemplo [Eclipse Temurin 17](https://adoptium.net/)).
 - **Gradle 8.x** instalado (o abrir la carpeta `desktop/` directamente en **IntelliJ IDEA**, que descarga Gradle automáticamente).
 
-## Cómo ejecutarla en tu PC
-
+### Pasos
 1. Exporta el proyecto como **ZIP** (o clónalo desde **GitHub**) y entra en la carpeta `desktop/`.
 2. Para ejecutarla inmediatamente:
    ```bash
    gradle run
    ```
 3. Para generar el **instalador nativo** de tu sistema operativo:
-   - **Windows (`.msi` / `.exe`):** *(requiere ejecutar en Windows; para `.msi`/`.exe` Compose instala WiX automáticamente si no está)*
+   - **Windows (`.msi` / `.exe`):** *(ejecutar en Windows; Compose instala WiX automáticamente si no está)*
      ```bash
      gradle packageMsi
      # o:
@@ -32,9 +49,11 @@ Este módulo independiente en `desktop/` contiene la versión **nativa de escrit
      ```bash
      gradle packageDmg
      ```
-   - **Linux (`.deb`):** *(ejecutar en Linux)*
+   - **Linux (`.deb` / `.rpm`):** *(ejecutar en Linux)*
      ```bash
      gradle packageDeb
+     # o:
+     gradle packageRpm
      ```
 
 El instalador generado aparecerá en `desktop/build/compose/binaries/main/`.

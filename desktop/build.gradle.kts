@@ -26,7 +26,13 @@ compose.desktop {
         mainClass = "com.pentasax.desktop.MainKt"
 
         nativeDistributions {
-            targetFormats(TargetFormat.Msi, TargetFormat.Exe, TargetFormat.Dmg, TargetFormat.Deb)
+            targetFormats(
+                TargetFormat.Msi,
+                TargetFormat.Exe,
+                TargetFormat.Dmg,
+                TargetFormat.Deb,
+                TargetFormat.Rpm
+            )
             packageName = "Penta Sax"
             packageVersion = "1.0.0"
             description = "Estudio de partituras, reproducción de vientos y afinador cromático en tiempo real para saxofón alto, trompeta y trombón."
@@ -42,6 +48,11 @@ compose.desktop {
             }
             linux {
                 packageName = "penta-sax"
+                menuGroup = "AudioVideo"
+                appCategory = "AudioVideo"
+                shortcut = true
+                debMaintainer = "pentasax@localhost"
+                rpmLicenseType = "MIT"
             }
         }
     }

@@ -1,0 +1,118 @@
+name: Build Penta Sax Desktop Installers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+    paths:
+      - "desktop/**"
+      - ".github/workflows/build-desktop.yml"
+
+jobs:
+  linux:
+    name: Linux (.deb y .rpm)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Instalar herramientas de empaquetado Linux
+        run: sudo apt-get update && sudo apt-get install -y fakeroot rpm libasound2-dev
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+          build-root-directory: desktop
+
+      - name: Generar instaladores .deb y .rpm
+        run: gradle packageDeb packageRpm --no-daemon
+
+      - name: Subir instalador Linux (.deb)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Penta-Sax-Linux-deb
+          path: desktop/build/compose/binaries/main/deb/*.deb
+
+      - name: Subir instalador Linux (.rpm)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Penta-Sax-Linux-rpm
+          path: desktop/build/compose/binaries/main/rpm/*.rpm
+
+  windows:
+    name: Windows (.msi y .exe)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+          build-root-directory: desktop
+
+      - name: Generar instaladores .msi y .exe
+        run: gradle packageMsi packageExe --no-daemon
+
+      - name: Subir instalador Windows (.msi)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Penta-Sax-Windows-msi
+          path: desktop/build/compose/binaries/main/msi/*.msi
+
+      - name: Subir instalador Windows (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Penta-Sax-Windows-exe
+          path: desktop/build/compose/binaries/main/exe/*.exe
+
+  macos:
+    name: macOS (.dmg)
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+          build-root-directory: desktop
+
+      - name: Generar instalador .dmg
+        run: gradle packageDmg --no-daemon
+
+      - name: Subir instalador macOS (.dmg)
+        uses: actions/upload-artifact@v4
+        with:
+          name: Penta-Sax-macOS-dmg
+          path: desktop/build/compose/binaries/main/dmg/*.dmg

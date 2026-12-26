@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-pentagra-efd78262-875b-4c05-9d12-4c167e859acd</string>
+    <string name="recaptcha_site_key" translatable="false">6LfFj1EuAAAAAE4jfOx_hSMUnWyIjmA6P9JxiuDm</string>
+</resources>

@@ -1,0 +1,157 @@
+{
+  "entities": {
+    "MusicalScore": {
+      "title": "MusicalScore",
+      "description": "Partitura musical transcrita o editada por el usuario, almacenada en tono de concierto y transponible a cualquier instrumento de viento.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID del propietario autenticado con Google."
+        },
+        "title": {
+          "type": "string",
+          "description": "Título de la obra o transcripción."
+        },
+        "composer": {
+          "type": "string",
+          "description": "Compositor, intérprete o nota de origen."
+        },
+        "instrumentKey": {
+          "type": "string",
+          "enum": [
+            "TRUMPET_BB",
+            "TRUMPET_C",
+            "TROMBONE_TENOR",
+            "TROMBONE_BASS",
+            "SAX_ALTO_EB",
+            "SAX_TENOR_BB",
+            "SAX_SOPRANO_BB",
+            "SAX_BARITONE_EB",
+            "HORN_F",
+            "CLARINET_BB",
+            "FLUTE_C",
+            "TUBA_C",
+            "PIANO_C"
+          ],
+          "description": "Clave del instrumento principal seleccionado."
+        },
+        "tempoBpm": {
+          "type": "integer",
+          "description": "Tempo en negras por minuto (30 a 260)."
+        },
+        "timeSigNumerator": {
+          "type": "integer",
+          "description": "Numerador del compás (2 a 12)."
+        },
+        "timeSigDenominator": {
+          "type": "integer",
+          "description": "Denominador del compás (2, 4, 8 o 16)."
+        },
+        "keyFifths": {
+          "type": "integer",
+          "description": "Armadura en círculo de quintas en tono de concierto (-7 a 7)."
+        },
+        "clef": {
+          "type": "string",
+          "enum": ["TREBLE", "BASS"],
+          "description": "Clave musical preferida para lectura."
+        },
+        "referenceA4Hz": {
+          "type": "number",
+          "description": "Frecuencia de referencia para La4 (415.0 a 466.0 Hz)."
+        },
+        "notesData": {
+          "type": "array",
+          "description": "Lista acotada de eventos de nota/silencio (máximo 512) en tono de concierto."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["AUDIO_TRANSCRIPTION", "MANUAL", "SAMPLE"],
+          "description": "Origen de la partitura."
+        },
+        "audioDurationSec": {
+          "type": "number",
+          "description": "Duración del audio transcrito en segundos."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de creación (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Fecha de última actualización (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "composer",
+        "instrumentKey",
+        "tempoBpm",
+        "timeSigNumerator",
+        "timeSigDenominator",
+        "keyFifths",
+        "clef",
+        "referenceA4Hz",
+        "notesData",
+        "source",
+        "audioDurationSec",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TuningPreference": {
+      "title": "TuningPreference",
+      "description": "Preferencias de afinación e instrumento predeterminado del usuario.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID del propietario autenticado con Google."
+        },
+        "defaultInstrumentKey": {
+          "type": "string",
+          "enum": [
+            "TRUMPET_BB",
+            "TRUMPET_C",
+            "TROMBONE_TENOR",
+            "TROMBONE_BASS",
+            "SAX_ALTO_EB",
+            "SAX_TENOR_BB",
+            "SAX_SOPRANO_BB",
+            "SAX_BARITONE_EB",
+            "HORN_F",
+            "CLARINET_BB",
+            "FLUTE_C",
+            "TUBA_C",
+            "PIANO_C"
+          ],
+          "description": "Instrumento predeterminado para el afinador y transcripciones."
+        },
+        "referenceA4Hz": {
+          "type": "number",
+          "description": "Frecuencia de referencia La4 (415.0 a 466.0 Hz)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Última actualización (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "defaultInstrumentKey", "referenceA4Hz", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/scores/{scoreId}": {
+      "schema": { "$ref": "#/entities/MusicalScore" },
+      "description": "Partituras privadas del usuario autenticado."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/TuningPreference" },
+      "description": "Preferencias privadas de afinación del usuario (documento 'tuning')."
+    }
+  }
+}

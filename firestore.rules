@@ -1,0 +1,164 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidInstrumentKey(key) {
+      return key is string && key in [
+        'TRUMPET_BB',
+        'TRUMPET_C',
+        'TROMBONE_TENOR',
+        'TROMBONE_BASS',
+        'SAX_ALTO_EB',
+        'SAX_TENOR_BB',
+        'SAX_SOPRANO_BB',
+        'SAX_BARITONE_EB',
+        'HORN_F',
+        'CLARINET_BB',
+        'FLUTE_C',
+        'TUBA_C',
+        'PIANO_C'
+      ];
+    }
+
+    function isValidScore(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.composer is string && data.composer.size() <= 100 &&
+        isValidInstrumentKey(data.instrumentKey) &&
+        data.tempoBpm is int && data.tempoBpm >= 30 && data.tempoBpm <= 260 &&
+        data.timeSigNumerator is int && data.timeSigNumerator >= 2 && data.timeSigNumerator <= 12 &&
+        data.timeSigDenominator is int && data.timeSigDenominator in [2, 4, 8, 16] &&
+        data.keyFifths is int && data.keyFifths >= -7 && data.keyFifths <= 7 &&
+        data.clef is string && data.clef in ['TREBLE', 'BASS'] &&
+        data.referenceA4Hz is number && data.referenceA4Hz >= 415.0 && data.referenceA4Hz <= 466.0 &&
+        data.notesData is list && data.notesData.size() <= 512 &&
+        (data.notesData.size() == 0 || data.notesData[0] is map) &&
+        data.source is string && data.source in ['AUDIO_TRANSCRIPTION', 'MANUAL', 'SAMPLE'] &&
+        data.audioDurationSec is number && data.audioDurationSec >= 0.0 && data.audioDurationSec <= 3600.0 &&
+        data.createdAt is timestamp && data.createdAt <= request.time &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidTuningPreference(data) {
+      return data.userId is string && data.userId.size() >= 1 && data.userId.size() <= 128 &&
+        isValidInstrumentKey(data.defaultInstrumentKey) &&
+        data.referenceA4Hz is number && data.referenceA4Hz >= 415.0 && data.referenceA4Hz <= 466.0 &&
+        data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/scores/{scoreId} {
+      allow get: if isOwner(userId) && isValidId(scoreId);
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        isValidId(scoreId) &&
+        incoming().userId == request.auth.uid &&
+        incoming().keys().hasAll([
+          'userId',
+          'title',
+          'composer',
+          'instrumentKey',
+          'tempoBpm',
+          'timeSigNumerator',
+          'timeSigDenominator',
+          'keyFifths',
+          'clef',
+          'referenceA4Hz',
+          'notesData',
+          'source',
+          'audioDurationSec',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'userId',
+          'title',
+          'composer',
+          'instrumentKey',
+          'tempoBpm',
+          'timeSigNumerator',
+          'timeSigDenominator',
+          'keyFifths',
+          'clef',
+          'referenceA4Hz',
+          'notesData',
+          'source',
+          'audioDurationSec',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidScore(incoming());
+
+      allow update: if isOwner(userId) &&
+        isValidScore(incoming()) &&
+        isValidId(scoreId) &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'composer',
+          'instrumentKey',
+          'tempoBpm',
+          'timeSigNumerator',
+          'timeSigDenominator',
+          'keyFifths',
+          'clef',
+          'referenceA4Hz',
+          'notesData',
+          'source',
+          'audioDurationSec',
+          'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && isValidId(scoreId);
+    }
+
+    match /users/{userId}/preferences/{prefId} {
+      allow get: if isOwner(userId) && prefId == 'tuning';
+      allow list: if isOwner(userId);
+
+      allow create: if isOwner(userId) &&
+        prefId == 'tuning' &&
+        incoming().userId == request.auth.uid &&
+        incoming().keys().hasAll(['userId', 'defaultInstrumentKey', 'referenceA4Hz', 'updatedAt']) &&
+        incoming().keys().hasOnly(['userId', 'defaultInstrumentKey', 'referenceA4Hz', 'updatedAt']) &&
+        isValidTuningPreference(incoming());
+
+      allow update: if isOwner(userId) &&
+        isValidTuningPreference(incoming()) &&
+        prefId == 'tuning' &&
+        incoming().userId == existing().userId &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'defaultInstrumentKey',
+          'referenceA4Hz',
+          'updatedAt'
+        ]);
+
+      allow delete: if isOwner(userId) && prefId == 'tuning';
+    }
+  }
+}

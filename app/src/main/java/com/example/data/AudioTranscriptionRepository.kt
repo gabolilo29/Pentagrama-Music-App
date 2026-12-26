@@ -65,7 +65,7 @@ class AudioTranscriptionRepository {
     private val scoreSchema = Schema.obj(
         properties = mapOf(
             "title" to Schema.string(description = "Título descriptivo breve en español de la melodía o transcripción"),
-            "composer" to Schema.string(description = "Nombre del compositor, intérprete o 'Transcripción Pentagrama'"),
+            "composer" to Schema.string(description = "Nombre del compositor, intérprete o 'Transcripción Penta Sax'"),
             "tempoBpm" to Schema.integer(description = "Tempo estimado en negras por minuto entre 45 y 200"),
             "timeSigNumerator" to Schema.integer(description = "Numerador del compás (2, 3, 4, 6)"),
             "timeSigDenominator" to Schema.integer(description = "Denominador del compás (4 u 8)"),
@@ -236,7 +236,7 @@ class AudioTranscriptionRepository {
     private fun parsePayload(jsonString: String): TranscribedScorePayload {
         val json = JSONObject(jsonString)
         val title = json.optString("title", "Transcripción").trim().ifBlank { "Transcripción" }.take(120)
-        val composer = json.optString("composer", "Pentagrama").trim().ifBlank { "Pentagrama" }.take(100)
+        val composer = json.optString("composer", "Penta Sax").trim().ifBlank { "Penta Sax" }.take(100)
         val tempo = json.optInt("tempoBpm", 104).coerceIn(30, 260)
         val num = json.optInt("timeSigNumerator", 4).coerceIn(2, 12)
         val rawDen = json.optInt("timeSigDenominator", 4)

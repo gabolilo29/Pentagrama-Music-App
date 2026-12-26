@@ -55,7 +55,7 @@ object ScoreExporter {
         val measureDivisions = ((beatsPerMeasure.toDouble() * 4.0 / beatType.toDouble()) * XML_DIVISIONS).roundToInt()
             .coerceAtLeast(XML_DIVISIONS)
         val safeTitle = escapeXml(score.title.ifBlank { "Partitura" })
-        val safeComposer = escapeXml(score.composer.ifBlank { "Pentagrama" })
+        val safeComposer = escapeXml(score.composer.ifBlank { "Penta Sax" })
         val safePartName = escapeXml(targetInstrument.displayName)
         val safePartAbbr = escapeXml(targetInstrument.shortName)
 
@@ -69,7 +69,7 @@ object ScoreExporter {
         sb.appendLine("""  <identification>""")
         sb.appendLine("""    <creator type="composer">$safeComposer</creator>""")
         sb.appendLine("""    <encoding>""")
-        sb.appendLine("""      <software>Pentagrama</software>""")
+        sb.appendLine("""      <software>Penta Sax</software>""")
         sb.appendLine("""      <supports element="accidental" type="yes"/>""")
         sb.appendLine("""    </encoding>""")
         sb.appendLine("""  </identification>""")
@@ -324,7 +324,7 @@ object ScoreExporter {
                     titlePaint
                 )
                 canvas.drawText(
-                    score.composer.ifBlank { "Arreglo en Pentagrama" },
+                    score.composer.ifBlank { "Arreglo en Penta Sax" },
                     pageWidth / 2f,
                     76f,
                     subtitlePaint
@@ -391,7 +391,7 @@ object ScoreExporter {
             }
 
             canvas.drawText(
-                "Pentagrama  ·  Página $pageNum  ·  ${targetInstrument.displayName} (${targetInstrument.tuningLabel})",
+                "Penta Sax  ·  Página $pageNum  ·  ${targetInstrument.displayName} (${targetInstrument.tuningLabel})",
                 pageWidth / 2f,
                 pageHeight - 28f,
                 footerPaint

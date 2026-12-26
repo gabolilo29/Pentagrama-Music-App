@@ -17,7 +17,7 @@ class TunerViewModel(
     private val synthEngine: InstrumentSynthEngine
 ) : ViewModel() {
 
-    private val _selectedInstrument = MutableStateFlow(InstrumentSpec.TRUMPET_BB)
+    private val _selectedInstrument = MutableStateFlow(InstrumentSpec.SAX_ALTO_EB)
     val selectedInstrument: StateFlow<InstrumentSpec> = _selectedInstrument.asStateFlow()
 
     private val _referenceA4Hz = MutableStateFlow(440.0)

@@ -123,7 +123,7 @@ fun ScoresLibraryScreen(
                             color = MaterialTheme.colorScheme.primary
                         )
                         Text(
-                            text = "Pentagrama",
+                            text = "Penta Sax",
                             style = MaterialTheme.typography.displayMedium,
                             color = MaterialTheme.colorScheme.onBackground
                         )

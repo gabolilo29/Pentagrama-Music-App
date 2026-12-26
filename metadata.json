@@ -1,6 +1,6 @@
 {
-  "name": "Pentagrama",
-  "description": "Transcribe audios a partituras por instrumento y reprodúcelas con síntesis de viento y afinador cromático en tiempo real para trompetas, trombones y saxofones.",
+  "name": "Penta Sax",
+  "description": "Transcribe audios a partituras con saxofón alto como instrumento principal (y soporte para trompetas, trombones, saxofones y más), reprodúcelas, afina en tiempo real y exporta a PDF y MusicXML.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

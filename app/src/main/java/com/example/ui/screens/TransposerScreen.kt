@@ -47,8 +47,8 @@ fun TransposerScreen(
     onPreviewNote: (Int, InstrumentSpec) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    var sourceInstrument by remember { mutableStateOf(InstrumentSpec.PIANO_C) }
-    var selectedConcertMidi by remember { mutableIntStateOf(58) } // Concert Bb3 (most universal wind tuning pitch!)
+    var sourceInstrument by remember { mutableStateOf(InstrumentSpec.SAX_ALTO_EB) }
+    var selectedConcertMidi by remember { mutableIntStateOf(57) } // Concert A3 -> Written F#4 on Alto Sax Eb
 
     val concertPitches = listOf(55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69)
 
@@ -97,11 +97,11 @@ fun TransposerScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     listOf(
+                        InstrumentSpec.SAX_ALTO_EB,
+                        InstrumentSpec.SAX_TENOR_BB,
                         InstrumentSpec.PIANO_C,
                         InstrumentSpec.TRUMPET_BB,
                         InstrumentSpec.TROMBONE_TENOR,
-                        InstrumentSpec.SAX_ALTO_EB,
-                        InstrumentSpec.SAX_TENOR_BB,
                         InstrumentSpec.HORN_F
                     ).forEach { spec ->
                         FilterChip(

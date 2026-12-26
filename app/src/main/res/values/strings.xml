@@ -1,10 +1,10 @@
 <resources>
-    <string name="app_name">Pentagrama</string>
+    <string name="app_name">Penta Sax</string>
     <string name="nav_scores">Partituras</string>
     <string name="nav_transcribe">Transcribir</string>
     <string name="nav_tuner">Afinador</string>
     <string name="nav_transposer">Transponer</string>
-    <string name="auth_title">Pentagrama</string>
+    <string name="auth_title">Penta Sax</string>
     <string name="auth_subtitle">Estudio de partituras, transcripción de audio y afinación en tiempo real para instrumentos de viento.</string>
     <string name="auth_sign_in_google">Continuar con Google</string>
     <string name="auth_sign_out">Cerrar sesión</string>
@@ -16,6 +16,6 @@
     <string name="tuner_sharp">ALTO</string>
     <string name="tuner_listening">Escuchando…</string>
     <string name="tuner_permission_title">Permiso de micrófono necesario</string>
-    <string name="tuner_permission_body">Pentagrama analiza la frecuencia de tu trompeta, trombón o saxofón en tiempo real sin grabar ni enviar audio durante la afinación.</string>
+    <string name="tuner_permission_body">Penta Sax analiza la frecuencia de tu saxofón, trompeta o trombón en tiempo real sin grabar ni enviar audio durante la afinación.</string>
     <string name="tuner_permission_grant">Activar micrófono</string>
 </resources>

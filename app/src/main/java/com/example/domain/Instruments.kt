@@ -283,16 +283,16 @@ enum class InstrumentSpec(
 
     companion object {
         fun fromKey(raw: String?): InstrumentSpec =
-            entries.firstOrNull { it.key == raw } ?: TRUMPET_BB
+            entries.firstOrNull { it.key == raw } ?: SAX_ALTO_EB
 
         val featuredWinds: List<InstrumentSpec> = listOf(
-            TRUMPET_BB,
-            TROMBONE_TENOR,
             SAX_ALTO_EB,
             SAX_TENOR_BB,
-            TRUMPET_C,
             SAX_SOPRANO_BB,
             SAX_BARITONE_EB,
+            TRUMPET_BB,
+            TROMBONE_TENOR,
+            TRUMPET_C,
             TROMBONE_BASS
         )
     }

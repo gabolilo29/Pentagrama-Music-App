@@ -16,6 +16,34 @@ object SampleScores {
 
     val templates: List<StarterScoreTemplate> = listOf(
         StarterScoreTemplate(
+            id = "melodia_saxo_alto",
+            title = "Nocturno en Mib",
+            composer = "Estudio de Saxo Alto",
+            subtitle = "Frase expresiva para saxofón alto en Mib",
+            instrument = InstrumentSpec.SAX_ALTO_EB,
+            tempoBpm = 92L,
+            timeSigNumerator = 4L,
+            timeSigDenominator = 4L,
+            keyFifths = -3L, // Concert Eb major -> Written C major for Alto Sax Eb!
+            notes = NotePitchHelper.normalizeStartBeats(
+                listOf(
+                    ScoreNote(55, 1.0), // G3 (written E4)
+                    ScoreNote(58, 0.5), // Bb3 (written G4)
+                    ScoreNote(63, 1.5), // Eb4 (written C5)
+                    ScoreNote(62, 1.0), // D4 (written B4)
+                    ScoreNote(60, 1.0), // C4 (written A4)
+                    ScoreNote(58, 1.0), // Bb3 (written G4)
+                    ScoreNote(56, 0.5), // Ab3 (written F4)
+                    ScoreNote(55, 1.5), // G3 (written E4)
+                    ScoreNote(58, 1.0), // Bb3 (written G4)
+                    ScoreNote(60, 1.0), // C4 (written A4)
+                    ScoreNote(62, 1.0), // D4 (written B4)
+                    ScoreNote(63, 3.0), // Eb4 (written C5)
+                    ScoreNote(0, 1.0)
+                )
+            )
+        ),
+        StarterScoreTemplate(
             id = "fanfarria_sib",
             title = "Fanfarria en Sib",
             composer = "Estudio de Metales",

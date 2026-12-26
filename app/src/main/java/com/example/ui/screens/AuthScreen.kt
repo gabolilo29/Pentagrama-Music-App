@@ -142,7 +142,7 @@ fun AuthScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = "Metales y Saxofones · Sib · Mib · Do",
+                            text = "Saxofones y Metales · Mib · Sib · Do",
                             style = MaterialTheme.typography.labelMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )

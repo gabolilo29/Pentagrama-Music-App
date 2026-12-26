@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Pentagrama"
+rootProject.name = "Penta Sax"
 
 include(":app")

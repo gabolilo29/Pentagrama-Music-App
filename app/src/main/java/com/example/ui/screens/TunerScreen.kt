@@ -244,7 +244,7 @@ fun TunerScreen(
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )
                         Text(
-                            text = "Pentagrama analiza la frecuencia de tu trompeta, trombón o saxofón directamente en el dispositivo, sin grabar ni subir audio.",
+                            text = "Penta Sax analiza la frecuencia de tu saxofón, trompeta o trombón directamente en el dispositivo, sin grabar ni subir audio.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
                         )

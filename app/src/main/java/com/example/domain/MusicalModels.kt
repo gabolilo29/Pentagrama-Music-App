@@ -63,7 +63,7 @@ data class MusicalScore(
     val userId: String = "",
     val title: String = "",
     val composer: String = "",
-    val instrumentKey: String = InstrumentSpec.TRUMPET_BB.key,
+    val instrumentKey: String = InstrumentSpec.SAX_ALTO_EB.key,
     val tempoBpm: Long = 108L,
     val timeSigNumerator: Long = 4L,
     val timeSigDenominator: Long = 4L,
@@ -90,7 +90,7 @@ data class MusicalScore(
 @IgnoreExtraProperties
 data class TuningPreference(
     val userId: String = "",
-    val defaultInstrumentKey: String = InstrumentSpec.TRUMPET_BB.key,
+    val defaultInstrumentKey: String = InstrumentSpec.SAX_ALTO_EB.key,
     val referenceA4Hz: Double = 440.0,
     @ServerTimestamp val updatedAt: Timestamp? = null
 )

@@ -8,6 +8,9 @@ on:
       - "desktop/**"
       - ".github/workflows/build-desktop.yml"
 
+permissions:
+  contents: read
+
 jobs:
   linux:
     name: Linux (.deb y .rpm)
@@ -116,3 +119,35 @@ jobs:
         with:
           name: Penta-Sax-macOS-dmg
           path: desktop/build/compose/binaries/main/dmg/*.dmg
+
+  release:
+    name: Publicar instaladores en Releases
+    needs: [ linux, windows, macos ]
+    if: always() && !cancelled() && (needs.linux.result == 'success' || needs.windows.result == 'success' || needs.macos.result == 'success')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar instaladores generados
+        uses: actions/download-artifact@v4
+        with:
+          path: installers
+          merge-multiple: true
+
+      - name: Mostrar archivos listos para publicar
+        run: ls -la installers
+
+      - name: Publicar en GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-latest
+          name: "Penta Sax Escritorio — Instaladores"
+          body: |
+            Instaladores listos para hacer doble clic (sin usar consola):
+            - **Linux (Ubuntu, Mint, Debian, Pop!_OS):** archivo `.deb`
+            - **Linux (Fedora, openSUSE):** archivo `.rpm`
+            - **Windows:** archivo `.msi` o `.exe`
+            - **macOS:** archivo `.dmg`
+          make_latest: true
+          fail_on_unmatched_files: false
+          files: installers/*

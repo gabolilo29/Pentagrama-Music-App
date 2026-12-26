@@ -20,11 +20,10 @@ Este repositorio incluye el flujo automático `.github/workflows/build-desktop.y
 - **macOS:** archivo **`.dmg`**.
 
 ### Pasos (sin instalar nada ni abrir la terminal)
-1. Sube este proyecto a **GitHub** (desde el botón de GitHub en AI Studio).
-2. En tu repositorio de GitHub, abre la pestaña **Actions**.
-3. Selecciona **Build Penta Sax Desktop Installers** y haz clic en **Run workflow** (o se ejecutará automáticamente cuando haya cambios en `desktop/`).
-4. Cuando termine, entra a la ejecución y descarga el instalador de tu sistema en la sección **Artifacts**.
-5. Descomprime el archivo descargado y haz **doble clic** en el `.deb` (o `.rpm` / `.exe` / `.msi` / `.dmg`) para instalar **Penta Sax**.
+1. Sube/sincroniza este proyecto a **GitHub** (con el botón de GitHub en AI Studio).
+2. Espera unos 3–5 minutos mientras corre **Actions → Build Penta Sax Desktop Installers** (si no arranca solo, presiona **Run workflow**).
+3. Abre la sección **Releases** en la página principal de tu repositorio (columna derecha) y descarga **Penta Sax Escritorio — Instaladores** (`.deb`, `.rpm`, `.msi`, `.exe` o `.dmg`). También quedan guardados dentro de **Actions → Artifacts**.
+4. Haz **doble clic** en el archivo descargado para instalar **Penta Sax**.
 
 ## Opción local (avanzada): compilar en tu propia computadora
 
